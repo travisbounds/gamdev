@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5itcjufi5xxn"]
+
+[ext_resource type="Script" path="res://world.gd" id="1_aav4a"]
+[ext_resource type="PackedScene" uid="uid://ct2ejnmcbq584" path="res://player/player.tscn" id="1_wyru6"]
+[ext_resource type="PackedScene" uid="uid://h3w8rcbguoeh" path="res://ball/ball.tscn" id="2_26hxw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0gyc"]
+size = Vector2(349, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_koyrc"]
+size = Vector2(67, 292)
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_aav4a")
+
+[node name="player" parent="." instance=ExtResource("1_wyru6")]
+position = Vector2(388, 74)
+
+[node name="borders" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders"]
+position = Vector2(475.5, 15)
+shape = SubResource("RectangleShape2D_f0gyc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="borders"]
+position = Vector2(463, 246)
+shape = SubResource("RectangleShape2D_f0gyc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="borders"]
+position = Vector2(337, 134)
+shape = SubResource("RectangleShape2D_koyrc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="borders"]
+position = Vector2(607, 136)
+shape = SubResource("RectangleShape2D_koyrc")
+
+[node name="Panel" type="Panel" parent="borders"]
+offset_left = 292.0
+offset_top = 212.0
+offset_right = 639.0
+offset_bottom = 283.0
+
+[node name="Panel2" type="Panel" parent="borders"]
+offset_left = 292.0
+offset_top = -21.0
+offset_right = 648.0
+offset_bottom = 49.0
+
+[node name="Panel3" type="Panel" parent="borders"]
+offset_left = 290.0
+offset_top = 47.0
+offset_right = 371.0
+offset_bottom = 213.0
+
+[node name="Panel4" type="Panel" parent="borders"]
+offset_left = 572.0
+offset_top = 47.0
+offset_right = 641.0
+offset_bottom = 212.0
+
+[node name="ball" parent="." instance=ExtResource("2_26hxw")]
+position = Vector2(552, 154)

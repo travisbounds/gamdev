@@ -1,0 +1,82 @@
+[gd_scene load_steps=5 format=3 uid="uid://c13nobwb70n2v"]
+
+[ext_resource type="Script" path="res://Game.gd" id="1_3dnyd"]
+[ext_resource type="PackedScene" uid="uid://cahf0mllys2s6" path="res://player.tscn" id="1_iktoq"]
+[ext_resource type="PackedScene" uid="uid://sjdewe2mnq8l" path="res://ball.tscn" id="2_exe5t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scdlc"]
+size = Vector2(1479, 185.5)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_3dnyd")
+
+[node name="Top" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top"]
+position = Vector2(168, -288)
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Bottom" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom"]
+position = Vector2(198, 513)
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Left" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left"]
+position = Vector2(-465, 117)
+rotation = -1.56971
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Right" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right"]
+position = Vector2(837, 109)
+rotation = -1.56971
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Player" parent="." instance=ExtResource("1_iktoq")]
+position = Vector2(-337, 107)
+
+[node name="Player2" parent="." instance=ExtResource("1_iktoq")]
+position = Vector2(719, 106)
+side = "p2"
+
+[node name="Ball" parent="." instance=ExtResource("2_exe5t")]
+position = Vector2(191, 115)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(184, 114)
+scale = Vector2(-1.08876, -1.01759)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -154.0
+offset_top = -93.0
+offset_right = -114.0
+offset_bottom = -70.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 413.0
+offset_top = -102.0
+offset_right = 453.0
+offset_bottom = -79.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+
+[connection signal="body_entered" from="Top" to="." method="_on_top_body_entered"]
+[connection signal="body_entered" from="Bottom" to="." method="_on_bottom_body_entered"]
+[connection signal="body_entered" from="Left" to="." method="_on_left_body_entered"]
+[connection signal="body_entered" from="Right" to="." method="_on_right_body_entered"]

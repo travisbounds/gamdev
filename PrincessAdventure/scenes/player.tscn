@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3 uid="uid://bm5wryijyqeef"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_85ksy"]
+[ext_resource type="Texture2D" uid="uid://b2hq5lfdafe0g" path="res://assets/character/princess/idle/maisy-E-walk-1.png" id="2_5qur1"]
+[ext_resource type="Texture2D" uid="uid://be28n07cd6yxg" path="res://assets/character/princess/idle/maisy-idle-1.png" id="2_kpnke"]
+[ext_resource type="Texture2D" uid="uid://dtv1vdbvcwxu3" path="res://assets/character/princess/idle/maisy-idle-2.png" id="3_1to3e"]
+[ext_resource type="Texture2D" uid="uid://c638s5ttc03x" path="res://assets/character/princess/idle/maisy-n-walk-1.png" id="5_wal4h"]
+[ext_resource type="Texture2D" uid="uid://ev2pmgqw35vp" path="res://assets/character/princess/idle/maisy-w-walk-1.png" id="6_s055m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6iqeb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5qur1")
+}],
+"loop": true,
+"name": &"e-walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kpnke")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1to3e")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wal4h")
+}],
+"loop": true,
+"name": &"n-walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kpnke")
+}],
+"loop": true,
+"name": &"s-walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_s055m")
+}],
+"loop": true,
+"name": &"w-walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugj28"]
+size = Vector2(8, 8)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_85ksy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6iqeb")
+animation = &"s-walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ugj28")

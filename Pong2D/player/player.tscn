@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://ct2ejnmcbq584"]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_bqg3o"]
+[ext_resource type="Texture2D" uid="uid://c5nijdo5n81l" path="res://assets/player/idle/player-idle-1.png" id="2_p5x73"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xkgmm"]
+size = Vector2(6, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cjkeg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_p5x73")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"Move Down",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"Move Up",
+"speed": 5.0
+}]
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_bqg3o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_xkgmm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cjkeg")
+animation = &"Idle"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)

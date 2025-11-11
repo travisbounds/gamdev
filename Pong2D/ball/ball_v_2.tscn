@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://c874vupghjqd5"]
+
+[ext_resource type="Script" path="res://ball/ball_v_2.gd" id="1_3lsik"]
+[ext_resource type="Texture2D" uid="uid://chltyvadgp8dv" path="res://assets/ball/idle/ball-idle-1.png" id="1_t3waw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8sbkv"]
+radius = 3.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0b2er"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t3waw")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="ball_v2" type="RigidBody2D"]
+script = ExtResource("1_3lsik")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8sbkv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0b2er")
+animation = &"Idle"

@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://c13nobwb70n2v"]
+
+[ext_resource type="PackedScene" uid="uid://cahf0mllys2s6" path="res://player.tscn" id="1_iktoq"]
+[ext_resource type="PackedScene" uid="uid://sjdewe2mnq8l" path="res://ball.tscn" id="2_exe5t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scdlc"]
+size = Vector2(402, 20)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Top" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top"]
+position = Vector2(191, 0)
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Bottom" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom"]
+position = Vector2(191, 236)
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Left" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left"]
+position = Vector2(7.62939e-06, 117)
+rotation = -1.56971
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Right" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right"]
+position = Vector2(383, 107)
+rotation = -1.56971
+shape = SubResource("RectangleShape2D_scdlc")
+
+[node name="Player" parent="." instance=ExtResource("1_iktoq")]
+position = Vector2(31, 114)
+
+[node name="Player2" parent="." instance=ExtResource("1_iktoq")]
+position = Vector2(351, 114)
+side = "p2"
+
+[node name="Ball" parent="." instance=ExtResource("2_exe5t")]
+position = Vector2(191, 115)
